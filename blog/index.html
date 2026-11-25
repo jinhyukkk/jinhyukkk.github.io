@@ -21,4 +21,7 @@ description: 백엔드 개발자 박진혁의 기술 글
     {%- endif %}
   </li>
 {%- endfor %}
+{%- if site.posts.size == 0 %}
+  <li class="empty"><span lang="ko">첫 글을 준비하고 있습니다.</span><span lang="en">The first post is on its way.</span></li>
+{%- endif %}
 </ul>

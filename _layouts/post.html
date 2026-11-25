@@ -1,7 +1,7 @@
 ---
 layout: base
 ---
-<div class="when mono">{{ page.date | date: "%Y.%m.%d" }}{% if page.collection == "log" %} · LOG{% endif %}</div>
+<div class="when mono">{% if page.collection == "log" %}{{ page.date | date: "%Y.%m" }} · LOG{% else %}{{ page.date | date: "%Y.%m.%d" }}{% endif %}</div>
 <h1><span lang="ko">{{ page.title }}</span><span lang="en">{{ page.title_en | default: page.title }}</span></h1>
 {%- if page.collection == "posts" %}
 {%- if page.summary %}

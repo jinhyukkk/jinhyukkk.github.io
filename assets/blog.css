@@ -49,3 +49,4 @@
 
 /* 프로젝트 페이지 관련 글 (project.css의 section 스타일을 따름) */
 .related .tl-log li { grid-template-columns: 96px 1fr; }
+.posts .empty { color: var(--faint); }

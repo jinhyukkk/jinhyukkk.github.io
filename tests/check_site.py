@@ -56,28 +56,41 @@ def check_filenames():
         slugs[key] = f.name
 
 
+def entries(folder: str) -> list:
+    """(slug, front matter) 목록. URL 규칙: _posts → /blog/<slug>/, _log → /log/<slug>/"""
+    d = ROOT / folder
+    return [(f.stem[11:], front_matter(f)) for f in sorted(d.glob("*.md"))] if d.exists() else []
+
+
 def check_blog():
     idx = read("blog/index.html")
-    post = read("blog/ehr-response-time/index.html")
-    assert "e-HR 응답 18초를 1초로 줄인 과정" in idx, "목록에 샘플 글 제목 없음"
-    assert 'href="/blog/ehr-response-time/"' in idx, "목록에 샘플 글 링크 없음"
-    assert "This post is written in Korean." in post and 'lang="en"' in post, "EN 안내 없음"
-    for html in (idx, post):
-        assert "localStorage.getItem('lang')" in html, "언어 유지 스크립트 없음"
-        assert "/projects/project.css" in html and "/assets/blog.css" in html, "스타일 링크 없음"
-    # summary_en이 없을 때 빈 칸 대신 한국어로 대체되어야 한다
+    assert "localStorage.getItem('lang')" in idx, "언어 유지 스크립트 없음"
+    assert "/projects/project.css" in idx and "/assets/blog.css" in idx, "스타일 링크 없음"
+    # title_en·summary_en이 없을 때 빈 칸 대신 한국어로 대체되어야 한다
     assert not re.search(r'<span lang="en">\s*</span>', idx), "EN 빈 칸 있음"
+    posts = entries("_posts")
+    if not posts:
+        assert 'class="empty"' in idx, "글이 없을 때 안내 문구 없음"
+    for slug, fm in posts:
+        assert f'href="/blog/{slug}/"' in idx and fm["title"] in idx, f"목록에 {slug} 없음"
+        page = read(f"blog/{slug}/index.html")
+        assert "This post is written in Korean." in page, f"{slug} EN 안내 없음"
+        assert not re.search(r'<span lang="en">\s*</span>', page), f"{slug} EN 빈 칸 있음"
 
 
 def check_feed():
-    assert "e-HR 응답 18초를 1초로 줄인 과정" in read("feed.xml"), "피드에 샘플 글 없음"
+    feed = read("feed.xml")
+    for slug, fm in entries("_posts"):
+        assert fm["title"] in feed, f"피드에 {slug} 없음"
 
 
 def check_log():
     idx = read("log/index.html")
-    assert "2026" in idx and "기술 블로그와 이력 로그 개설" in idx, "타임라인에 연도·샘플 로그 없음"
-    read("log/blog-launch/index.html")  # URL에 날짜가 붙지 않아야 한다
-    assert "기술 블로그와 이력 로그 개설" not in read("feed.xml"), "로그가 피드에 들어감"
+    feed = read("feed.xml")
+    for slug, fm in entries("_log"):
+        assert f'href="/log/{slug}/"' in idx and fm["date"][:4] in idx, f"타임라인에 {slug} 없음"
+        read(f"log/{slug}/index.html")  # URL에 날짜가 붙지 않아야 한다
+        assert f"/log/{slug}/" not in feed, f"로그 {slug} 가 피드에 들어감"
 
 
 PROJECTS = ("ehr", "eland-folder-mall", "foodcare-cle", "group-ai-platform",
@@ -85,14 +98,18 @@ PROJECTS = ("ehr", "eland-folder-mall", "foodcare-cle", "group-ai-platform",
 
 
 def check_related():
-    ehr = read("projects/ehr.html")
-    for needle in ('class="related"', "/blog/ehr-response-time/", "/log/blog-launch/", "LOG"):
-        assert needle in ehr, f"ehr 관련 글에 {needle} 없음"
-    assert 'class="related"' not in read("projects/wegive.html"), "관련 글 없는 페이지에 섹션이 생김"
     for name in PROJECTS:
+        html = read(f"projects/{name}.html")
+        want = [f"/blog/{s}/" for s, fm in entries("_posts") if fm.get("project") == name] +                [f"/log/{s}/" for s, fm in entries("_log") if fm.get("project") == name]
+        if want:
+            assert 'class="related"' in html, f"{name} 관련 글 섹션 없음"
+            for url in want:
+                assert url in html, f"{name} 관련 글에 {url} 없음"
+        else:
+            assert 'class="related"' not in html, f"{name}: 관련 글 없는데 섹션이 생김"
         src = (ROOT / "projects" / f"{name}.html").read_text(encoding="utf-8")
         h1 = re.search(r"<h1>.*</h1>", src).group(0)
-        assert h1 in read(f"projects/{name}.html"), f"{name} 본문이 바뀜"
+        assert h1 in html, f"{name} 본문이 바뀜"
 
 
 ALLOWED_KEYS = {"title", "title_en", "summary", "summary_en", "project", "tags", "date", "layout"}

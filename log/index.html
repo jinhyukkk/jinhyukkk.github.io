@@ -12,7 +12,7 @@ description: 백엔드 개발자 박진혁의 주요 이력 기록
   <h2>{{ y.name }}</h2>
   <ul class="tl-log">
   {%- for e in y.items %}
-    <li><span class="mono">{{ e.date | date: "%m.%d" }}</span><a href="{{ e.url | relative_url }}">{{ e.title }}</a></li>
+    <li><span class="mono">{{ e.date | date: "%m" }}</span><a href="{{ e.url | relative_url }}">{{ e.title }}</a></li>
   {%- endfor %}
   </ul>
 </section>
