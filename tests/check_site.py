@@ -16,8 +16,12 @@ def read(rel: str) -> str:
 
 def check_existing_untouched():
     # front matter 없는 기존 페이지는 Jekyll이 손대지 않아야 한다
-    for name in ("index.html", "resume.html"):
+    for name in ("about/index.html", "resume.html", "blog/index.html", "log/index.html"):
         assert (SITE / name).read_bytes() == (ROOT / name).read_bytes(), f"{name} 빌드 결과가 원본과 다름"
+    # 포트폴리오를 /about/으로 옮겼으므로 상대 경로가 남아 있으면 깨진다
+    about = (ROOT / "about/index.html").read_text(encoding="utf-8")
+    assert not re.search(r'(href|src)="(?!https?:|mailto:|#|/)', about), "about/index.html에 상대 경로 남음"
+    assert 'url=/"' in read("blog/index.html") and 'url=/timeline/"' in read("log/index.html"), "옛 주소 리다이렉트 없음"
 
 
 def check_not_deployed():
@@ -57,13 +61,13 @@ def check_filenames():
 
 
 def entries(folder: str) -> list:
-    """(slug, front matter) 목록. URL 규칙: _posts → /blog/<slug>/, _log → /timeline/<slug>/"""
+    """(slug, front matter) 목록. URL 규칙: _posts → /blog/<slug>/, _log → 상세 없음(/timeline/ 한 페이지)"""
     d = ROOT / folder
     return [(f.stem[11:], front_matter(f)) for f in sorted(d.glob("*.md"))] if d.exists() else []
 
 
 def check_blog():
-    idx = read("blog/index.html")
+    idx = read("index.html")  # 블로그 메인이 글 목록을 맡는다
     assert "localStorage.getItem('lang')" in idx, "언어 유지 스크립트 없음"
     assert "/projects/project.css" in idx and "/assets/blog.css" in idx, "스타일 링크 없음"
     # title_en·summary_en이 없을 때 빈 칸 대신 한국어로 대체되어야 한다
@@ -88,9 +92,11 @@ def check_log():
     idx = read("timeline/index.html")
     feed = read("feed.xml")
     for slug, fm in entries("_log"):
-        assert f'href="/timeline/{slug}/"' in idx and fm["date"][:4] in idx, f"타임라인에 {slug} 없음"
-        read(f"timeline/{slug}/index.html")  # URL에 날짜가 붙지 않아야 한다
-        assert f"/timeline/{slug}/" not in feed, f"로그 {slug} 가 피드에 들어감"
+        assert fm["title"] in idx and fm["date"][:4] in idx, f"타임라인에 {slug} 없음"
+        assert not (SITE / "timeline" / slug).exists(), f"이력 상세 페이지가 생김: {slug}"
+        assert fm["title"] not in feed, f"이력 {slug} 가 피드에 들어감"
+        if "project" in fm:
+            assert f'href="/projects/{fm["project"]}.html"' in idx, f"{slug} 프로젝트 링크 없음"
 
 
 PROJECTS = ("ehr", "eland-folder-mall", "foodcare-cle", "group-ai-platform",
@@ -100,13 +106,14 @@ PROJECTS = ("ehr", "eland-folder-mall", "foodcare-cle", "group-ai-platform",
 def check_related():
     for name in PROJECTS:
         html = read(f"projects/{name}.html")
-        want = [f"/blog/{s}/" for s, fm in entries("_posts") if fm.get("project") == name] +                [f"/timeline/{s}/" for s, fm in entries("_log") if fm.get("project") == name]
+        want = [f"/blog/{s}/" for s, fm in entries("_posts") if fm.get("project") == name]
         if want:
             assert 'class="related"' in html, f"{name} 관련 글 섹션 없음"
             for url in want:
                 assert url in html, f"{name} 관련 글에 {url} 없음"
         else:
             assert 'class="related"' not in html, f"{name}: 관련 글 없는데 섹션이 생김"
+        assert 'href="/about/#experience"' in html, f"{name} 뒤로가기 링크가 /about/이 아님"
         src = (ROOT / "projects" / f"{name}.html").read_text(encoding="utf-8")
         h1 = re.search(r"<h1>.*</h1>", src).group(0)
         assert h1 in html, f"{name} 본문이 바뀜"
@@ -126,11 +133,13 @@ def check_project_values():
 
 
 def check_entry_points():
-    src = (ROOT / "index.html").read_text(encoding="utf-8")
+    src = (ROOT / "about/index.html").read_text(encoding="utf-8")
     side = re.search(r'<nav aria-label="Sections">.*?</nav>', src, re.S).group(0)
     dock = re.search(r'<nav class="dock".*?</nav>', src, re.S).group(0)
-    assert 'href="/blog/"' in side and 'href="/timeline/"' in side, "사이드바에 Blog/Timeline 링크 없음"
-    assert 'href="/blog/"' in dock, "독에 Blog 링크 없음"
+    assert 'href="/"' in side and 'href="/timeline/"' in side, "사이드바에 Blog/Timeline 링크 없음"
+    assert 'href="/"' in dock, "독에 Blog 링크 없음"
+    home = read("index.html")
+    assert 'href="/about/"' in home and 'href="/timeline/"' in home, "블로그 메인에 포트폴리오/이력 링크 없음"
     assert 'aria-label="Tistory"' in src and 'aria-label="Blog"' not in src, "Tistory 라벨 미수정"
 
 

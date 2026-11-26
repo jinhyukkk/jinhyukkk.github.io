@@ -50,3 +50,18 @@
 /* 프로젝트 페이지 관련 글 (project.css의 section 스타일을 따름) */
 .related .tl-log li { grid-template-columns: 96px 1fr; }
 .posts .empty { color: var(--faint); }
+
+/* 블로그 메인 */
+.home-links { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 20px; }
+.home-links a, .more a { color: var(--ink); border-bottom: 1px solid var(--accent); }
+.home-links a:hover, .more a:hover { color: var(--accent); }
+.recent .tl-log li { grid-template-columns: 96px 1fr; }
+.recent .tl-log li > span:last-child { color: var(--ink); }
+.more { margin-top: 16px; }
+
+/* 주요 이력: 본문을 목록에서 바로 보여 준다 */
+.tl-log .body { grid-column: 2; color: var(--muted); font-size: 14px; }
+.tl-log .body p { margin: 0; }
+.tl-log .title { color: var(--ink); }
+.tl-log .pj { margin-left: 8px; color: var(--faint); }
+.tl-log .pj:hover { color: var(--accent); }

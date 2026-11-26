@@ -1,9 +1,8 @@
 ---
 layout: base
 ---
-<div class="when mono">{% if page.collection == "log" %}{{ page.date | date: "%Y.%m" }} · TIMELINE{% else %}{{ page.date | date: "%Y.%m.%d" }}{% endif %}</div>
+<div class="when mono">{{ page.date | date: "%Y.%m.%d" }}</div>
 <h1><span lang="ko">{{ page.title }}</span><span lang="en">{{ page.title_en | default: page.title }}</span></h1>
-{%- if page.collection == "posts" %}
 {%- if page.summary %}
 <p class="org"><span lang="ko">{{ page.summary }}</span><span lang="en">{{ page.summary_en | default: page.summary }}</span></p>
 {%- endif %}
@@ -11,7 +10,6 @@ layout: base
 <div class="tags mono">{% for t in page.tags %}<span>{{ t }}</span>{% endfor %}</div>
 {%- endif %}
 <p lang="en" class="notice mono">This post is written in Korean.</p>
-{%- endif %}
 <article class="md">
 {{ content }}
 </article>

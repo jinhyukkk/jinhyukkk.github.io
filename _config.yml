@@ -1,5 +1,5 @@
 title: 박진혁
-description: 백엔드 개발자 박진혁의 기술 글과 이력 로그
+description: 백엔드 개발자 박진혁의 기술 글과 주요 이력
 url: https://jinhyukkk.github.io
 timezone: Asia/Seoul   # 없으면 오늘 날짜 글이 UTC 기준 미래 글로 빠질 수 있음
 
@@ -10,8 +10,7 @@ kramdown:
 permalink: /blog/:title/
 collections:
   log:
-    output: true
-    permalink: /timeline/:title/
+    output: false   # 주요 이력은 /timeline/ 한 페이지에서 본문까지 보여 주므로 상세 페이지를 만들지 않는다
 
 # 상세 페이지 상단 ← 링크 대상
 defaults:
@@ -19,9 +18,7 @@ defaults:
   - scope: { path: "", type: pages }
     values: { permalink: /:path/:basename:output_ext }
   - scope: { path: "", type: posts }
-    values: { layout: post, back: /blog/, back_label: BLOG }
-  - scope: { path: "", type: log }
-    values: { layout: post, back: /timeline/, back_label: TIMELINE }
+    values: { layout: post }
 
 plugins:
   - jekyll-feed

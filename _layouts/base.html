@@ -13,7 +13,11 @@
 <body>
 <div class="wrap">
   <header class="bar mono">
+    {%- if page.url == "/" %}
+    <span>JINHYUK PARK</span>
+    {%- else %}
     <a href="{{ page.back | default: '/' | relative_url }}">← {{ page.back_label | default: 'HOME' }}</a>
+    {%- endif %}
     <div class="lang" role="group" aria-label="Language"><button type="button" data-l="ko">KO</button><span>/</span><button type="button" data-l="en">EN</button></div>
   </header>
 {{ content }}
