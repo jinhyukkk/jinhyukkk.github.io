@@ -57,7 +57,7 @@ def check_filenames():
 
 
 def entries(folder: str) -> list:
-    """(slug, front matter) 목록. URL 규칙: _posts → /blog/<slug>/, _log → /log/<slug>/"""
+    """(slug, front matter) 목록. URL 규칙: _posts → /blog/<slug>/, _log → /timeline/<slug>/"""
     d = ROOT / folder
     return [(f.stem[11:], front_matter(f)) for f in sorted(d.glob("*.md"))] if d.exists() else []
 
@@ -85,12 +85,12 @@ def check_feed():
 
 
 def check_log():
-    idx = read("log/index.html")
+    idx = read("timeline/index.html")
     feed = read("feed.xml")
     for slug, fm in entries("_log"):
-        assert f'href="/log/{slug}/"' in idx and fm["date"][:4] in idx, f"타임라인에 {slug} 없음"
-        read(f"log/{slug}/index.html")  # URL에 날짜가 붙지 않아야 한다
-        assert f"/log/{slug}/" not in feed, f"로그 {slug} 가 피드에 들어감"
+        assert f'href="/timeline/{slug}/"' in idx and fm["date"][:4] in idx, f"타임라인에 {slug} 없음"
+        read(f"timeline/{slug}/index.html")  # URL에 날짜가 붙지 않아야 한다
+        assert f"/timeline/{slug}/" not in feed, f"로그 {slug} 가 피드에 들어감"
 
 
 PROJECTS = ("ehr", "eland-folder-mall", "foodcare-cle", "group-ai-platform",
@@ -100,7 +100,7 @@ PROJECTS = ("ehr", "eland-folder-mall", "foodcare-cle", "group-ai-platform",
 def check_related():
     for name in PROJECTS:
         html = read(f"projects/{name}.html")
-        want = [f"/blog/{s}/" for s, fm in entries("_posts") if fm.get("project") == name] +                [f"/log/{s}/" for s, fm in entries("_log") if fm.get("project") == name]
+        want = [f"/blog/{s}/" for s, fm in entries("_posts") if fm.get("project") == name] +                [f"/timeline/{s}/" for s, fm in entries("_log") if fm.get("project") == name]
         if want:
             assert 'class="related"' in html, f"{name} 관련 글 섹션 없음"
             for url in want:
@@ -129,7 +129,7 @@ def check_entry_points():
     src = (ROOT / "index.html").read_text(encoding="utf-8")
     side = re.search(r'<nav aria-label="Sections">.*?</nav>', src, re.S).group(0)
     dock = re.search(r'<nav class="dock".*?</nav>', src, re.S).group(0)
-    assert 'href="/blog/"' in side and 'href="/log/"' in side, "사이드바에 Blog/Log 링크 없음"
+    assert 'href="/blog/"' in side and 'href="/timeline/"' in side, "사이드바에 Blog/Timeline 링크 없음"
     assert 'href="/blog/"' in dock, "독에 Blog 링크 없음"
     assert 'aria-label="Tistory"' in src and 'aria-label="Blog"' not in src, "Tistory 라벨 미수정"
 
