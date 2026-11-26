@@ -2,6 +2,7 @@
 {%- assign tp = site.posts | where: "project", include.project -%}
 {%- assign lp = site.log | where: "project", include.project | sort: "date" | reverse -%}
 {%- if tp.size > 0 or lp.size > 0 %}
+<link rel="stylesheet" href="/assets/blog.css">
 <section class="related">
   <h2><span lang="ko">관련 글</span><span lang="en">Related posts</span></h2>
   <ul class="tl-log">
