@@ -19,6 +19,9 @@ defaults:
     values: { permalink: /:path/:basename:output_ext }
   - scope: { path: "", type: posts }
     values: { layout: post }
+  # 링크 미리보기 썸네일 (jekyll-seo-tag가 og:image로 출력, 글마다 image로 덮어쓸 수 있음)
+  - scope: { path: "" }
+    values: { image: /images/og.png }
 
 plugins:
   - jekyll-feed
