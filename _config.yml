@@ -33,5 +33,6 @@ exclude:
   - files
   - tests
   - README.md
+  - CLAUDE.md
   - Gemfile
   - Gemfile.lock
