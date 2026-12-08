@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://jinhyukkk.github.io/images/og.png" />
 <meta name="twitter:card" content="summary_large_image" />
   <title>박진혁 · Backend Engineer 이력서</title>
-  <meta name="description" content="7년 차 백엔드 엔지니어 — 성능 최적화·데이터 정합성·엔터프라이즈 AI 연동 | 박진혁 이력서" />
+  <meta name="description" content="경력 6년 백엔드 엔지니어 — 성능 최적화·데이터 정합성·엔터프라이즈 AI 연동 | 박진혁 이력서" />
   <link rel="stylesheet"
     href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
@@ -531,7 +531,7 @@
       <img class="profile" src="images/profile.jpg" alt="박진혁 증명사진">
       </div>
       <p class="summary">
-        Java &amp; Spring 기반의 7년차 서버 백엔드 개발자로
+        Java &amp; Spring 기반의 경력 6년 서버 백엔드 개발자로
         일 1,000건+ 주문 커머스, 4개국 글로벌 결제, 계열사 인사 시스템을 개발·운영하며
         핵심 화면 응답 <b>18초 → 1초 이내</b>를 달성했고,
         현재는 그룹 가입자 <b>1,130명</b>이 쓰는 AI 서비스의 인증·연동 표준을 설계하고 있습니다.
@@ -550,7 +550,7 @@
         <tr><td>정합성 설계</td><td>복합 결제·부분 교환/환불 정산 설계(결제 수단별 환불 금액·잔여 포인트 재계산), 레거시 회원 약 30만 건 이관</td></tr>
         <tr><td>인증·보안 연동</td><td>OAuth 2.0/JWT 전환으로 호출자 사번 자동 주입, AWS Lambda MCP → DMZ 중계 게이트웨이 → e-HR REST API 연동</td></tr>
         <tr><td>AI 서비스 개발</td><td>MCP 엔진이 일관성·근거를 통제하고 LLM이 판독·의견을 맡는 투자심의 에이전트(현업 리뷰 6회, 컨퍼런스 발표), 전사 에이전트 16건·도구 10종</td></tr>
-        <tr><td>리딩·확산</td><td>PL 2회(스마일게이트샵 개발자 3명, e-HR SSO), 그룹 AI 교육 4회, 멘토링</td></tr>
+        <tr><td>리딩·확산</td><td>PL(스마일게이트샵 개발자 3명), 그룹 AI 교육 4회, 멘토링</td></tr>
       </table></div>
     </section>
 
@@ -565,11 +565,11 @@
         <div class="when">2023.06 — 진행 중</div>
         <div>
           <h3>e-HR 레거시 현대화와 성능 개선</h3>
-          <div class="org">2018년부터 쌓인 Spring·Oracle 레거시 인사 시스템 단독 운영 · SSO 통합 로그인 PL</div>
+          <div class="org">2018년부터 쌓인 Spring·Oracle 레거시 인사 시스템 단독 운영</div>
           <div class="stack">Java · Spring · JSP · Oracle · JavaScript · Gradle · Jenkins · JEUS · Git</div>
           <ul>
             <li class="problem"><strong>문제</strong> — 핵심 화면 응답이 최대 <strong>18초</strong>에 달하고, FTP 수동 배포로 운영서버와 저장소가 어긋나 있음</li>
-            <li><b>빌드·배포 파이프라인 전환</b> — SVN → GitLab 이관, Gradle 빌드 도입, 서버–저장소 비교 도구로 운영 수정분 940여 건 정합화, Jenkins로 개발서버 자동 배포와 <b>승인형 운영 자동 배포</b>(2026.11 첫 운영 배포, 배포 태그 기준 변경 목록 자동 산출, 이전 빌드 WAR 재배포로 롤백), 설정 누락 시 빌드 실패·운영 WAR 환경 검증·업로드 폴더 제외·JEUS 종료 확인 후 교체·무응답 JVM 처리 분리(개발 강제 종료/운영 중단) 등 배포 사고 방지 장치, 배포 스크립트 셸 테스트 45개</li><li><b>핵심 화면 응답 18초 → 1초 이내</b> — 구간별 측정으로 병목 특정 후 3계층 개선. DB(행마다 8회 호출되던 코드 조회 함수를 조인으로 전환, 미사용 함수·컬럼 제거), 서버(배포 때만 바뀌는 뷰 정의·마스킹 설정 캐시, 접속 로그 DB 쓰기 4회를 전용 스레드 3개로 비동기화), 화면(헤더 동기 호출 3회를 정적 쿼리 1회로 통합, 공통코드 sessionStorage)</li><li><b>운영 OOM 장애 원인 분석·재발 방지</b> — JVM(힙 1GB) OutOfMemoryError로 503 발생, 장애 직전 호출에서 사번을 이름 LIKE로도 비교해 빈 입력 시 전 사원·전 기간을 메모리에 적재하던 조회를 특정, 사번 일치·월 6자리일 때만 조회하도록 제한(정상 호출 결과 불변)</li><li><b>일괄 결재 병렬 처리</b> — 건별 직렬 처리를 스레드 풀 5개 병렬로 전환(DB 커넥션 풀 고려), 건별 DB 시각 조회 제거</li><li><b>개인정보 공통 마스킹</b> — 공통 인터셉터로 일원화, 메뉴별 마스킹 설정, 해제 로그 저장·조회, 로그인(IP)·메뉴·데이터 조회 로그 개선으로 월별 개인정보처리시스템 접속기록 점검 대응</li><li><b>SSO 통합 로그인 PL</b> — SSO 인증 연동의 분석·설계·개발·검증 주도</li><li><b>입사자 등록 자동화</b> — 엑셀 업로드·유효성 검증·DB 자동 반영 구조로 전환, 가족·학력 정보까지 확대</li><li><b>법정 패치 20회 이상 적용</b> — 연말정산 등</li>
+            <li><b>빌드·배포 파이프라인 전환</b> — SVN → GitLab 이관, Gradle 빌드 도입, 서버–저장소 비교 도구로 운영 수정분 940여 건 정합화, Jenkins로 개발서버 자동 배포와 <b>승인형 운영 자동 배포</b>(2026.11 첫 운영 배포, 배포 태그 기준 변경 목록 자동 산출, 이전 빌드 WAR 재배포로 롤백), 설정 누락 시 빌드 실패·운영 WAR 환경 검증·업로드 폴더 제외·JEUS 종료 확인 후 교체·무응답 JVM 처리 분리(개발 강제 종료/운영 중단) 등 배포 사고 방지 장치, 배포 스크립트 셸 테스트 45개</li><li><b>핵심 화면 응답 18초 → 1초 이내</b> — 구간별 측정으로 병목 특정 후 3계층 개선. DB(행마다 8회 호출되던 코드 조회 함수를 조인으로 전환, 미사용 함수·컬럼 제거), 서버(배포 때만 바뀌는 뷰 정의·마스킹 설정 캐시, 접속 로그 DB 쓰기 4회를 전용 스레드 3개로 비동기화), 화면(헤더 동기 호출 3회를 정적 쿼리 1회로 통합, 공통코드 sessionStorage)</li><li><b>운영 OOM 장애 원인 분석·재발 방지</b> — JVM(힙 1GB) OutOfMemoryError로 503 발생, 장애 직전 호출에서 사번을 이름 LIKE로도 비교해 빈 입력 시 전 사원·전 기간을 메모리에 적재하던 조회를 특정, 사번 일치·월 6자리일 때만 조회하도록 제한(정상 호출 결과 불변)</li><li><b>일괄 결재 병렬 처리</b> — 건별 직렬 처리를 스레드 풀 5개 병렬로 전환(DB 커넥션 풀 고려), 건별 DB 시각 조회 제거</li><li><b>개인정보 공통 마스킹</b> — 공통 인터셉터로 일원화, 메뉴별 마스킹 설정, 해제 로그 저장·조회, 로그인(IP)·메뉴·데이터 조회 로그 개선으로 월별 개인정보처리시스템 접속기록 점검 대응</li><li><b>입사자 등록 자동화</b> — 엑셀 업로드·유효성 검증·DB 자동 반영 구조로 전환, 가족·학력 정보까지 확대</li><li><b>법정 패치 20회 이상 적용</b> — 연말정산 등</li>
             <li class="result"><strong>성과</strong> — 핵심 화면 응답 18초 → 1초 이내(실측), 단독 운영</li>
           </ul>
           <div class="cmp"><div class="cmp-title">대안 검토 — 응답 지연 해소</div><table><tr><th>대안</th><th>장점</th><th>한계</th><th>결론</th></tr><tr><td>서버 스펙 증설</td><td>코드 변경 없음</td><td>병목이 행 단위 함수 호출·반복 조회라 효과 제한</td><td class="pick">제외</td></tr><tr><td>쿼리 튜닝만</td><td>위험 낮음</td><td>반복 읽기·로그 쓰기 대기 잔존</td><td class="pick">1단계</td></tr><tr><td>함수→조인 + 서버 캐시 + 로그 비동기</td><td>조회·반복 읽기·로그 대기 동시 제거</td><td>캐시 무효화 규칙, 비동기 로그 유실 가능성</td><td class="pick">최종 채택</td></tr></table></div>
