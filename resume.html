@@ -579,7 +579,7 @@
         <div class="when">2026.04 — 진행 중</div>
         <div>
           <h3>투자심의 사전검토 AI 에이전트 설계·구현</h3>
-          <div class="org">경영개선팀 요청 · 2인 팀 엔진 설계·구현 · 현업 리뷰 6회 후 2026.09 오픈</div>
+          <div class="org">경영개선팀 요청 · 엔진 설계·구현 단독 · 현업 리뷰 6회 후 2026.09 오픈</div>
           <div class="stack">Python · MCP(JSON-RPC) · AWS Lambda · API Gateway · DynamoDB · FastAPI · React</div>
           <ul>
             <li class="problem"><strong>문제</strong> — 임원 투자심의를 AI로 대체해 달라는 요청이었으나, LLM에 같은 자료를 주면 총점이 49점과 43점으로 갈려 의사결정에 쓸 수 없음</li>
@@ -588,7 +588,7 @@
             <li><b>근거 원장</b> — 판독 사실·사용자 답변·외부 증거를 ID 붙은 표 하나로 확정, 다섯 관점(외부투자자·CFO·감사실·사업부 대표·레드팀)은 원장 ID로만 인용, 사람 확인 3단계</li>
             <li><b>실측 기반 재설계 5회</b> — 첨부 원문 재전송이 청구 입력의 84%임을 확인해 판독·심의 대화 분리로 안건당 비용 62% 절감, 검증 코드가 양식 채우기를 유도(v2 커밋 111건 중 fix 73건)해 걷어내고 코드 6,300 → 1,615줄, 지시문 109,297 → 42,678자</li>
             <li><b>검증</b> — 정답 16항목 가상 안건으로 16/16 확인, 테스트 654건, 배포 없이 전 과정을 돌리는 로컬 실행 환경</li>
-            <li class="result"><strong>성과</strong> — 2026.09 경영개선팀 오픈, <b>8개 섹션 심의 리포트</b> 생성, AX REAL 2026(10/1)에서 설계 발표</li>
+            <li class="result"><strong>성과</strong> — 2026.09 경영개선팀 오픈, <b>8개 섹션 심의 리포트</b> 생성, 사람 검토에서 놓치기 쉬운 쟁점을 걸러 내는 스크리닝에 특화, AX REAL 2026(10/1)에서 설계 발표</li>
           </ul>
           <div class="cmp"><div class="cmp-title">대안 검토 — 일관성을 어디서 확보할 것인가</div><table><tr><th>대안</th><th>장점</th><th>한계</th><th>결론</th></tr><tr><td>프롬프트만 사용</td><td>구현이 가장 단순</td><td>같은 자료에서 총점 49점과 43점</td><td class="pick">제외</td></tr><tr><td>엔진이 모든 단계를 검증·반려</td><td>순서 위반·근거 없는 답 차단</td><td>검증 통과용 양식 채우기 발생, 동시 심의 불가</td><td class="pick">운영 후 철회</td></tr><tr><td>상태 없는 엔진 + 근거 원장 + 최소 검사</td><td>구조 단순, 동시 심의 가능</td><td>순서는 강제하지 않고 안내만</td><td class="pick">현재 운영</td></tr></table></div><p class="measure"><b>트레이드오프</b> — 관점이 순서대로 실행되어 한 건에 10~40분이 걸리므로 단계마다 진행 상황을 보여 주고, 같은 오판이 실측에서 두 번 이상 나오면 그 검사 하나만 되살린다</p>
         </div>
@@ -598,11 +598,11 @@
         <div class="when">2025.07 — 진행 중</div>
         <div>
           <h3>그룹 AI 연동 플랫폼과 도입 확산 (Project Leader)</h3>
-          <div class="org">SaaS 기반 AI 서비스 '웍스AI(유진GPT)' 그룹 도입 · 3인 팀 Project Leader</div>
+          <div class="org">SaaS 기반 AI 서비스 '웍스AI(유진GPT)' 그룹 도입 · 3인 팀 Project Leader(팀원: 유진GPT 운영 관리, 뉴스레터에 소개할 에이전트·내용 제공)</div>
           <div class="stack">Python · MCP · OAuth 2.0/JWT · AWS(Lambda·API Gateway·DynamoDB) · Playwright · Git</div>
           <ul>
             <li class="problem"><strong>문제</strong> — 도입 석 달째(2025.10) 등록 337명 중 실제 사용자 43명(12.8%), 사내 시스템 데이터에 안전하게 닿는 경로도 없음</li>
-            <li><b>MCP 서버 12개</b> — Lambda·API Gateway·공용 MCP 처리 코드를 공통 패턴으로 묶어 법무·경영·증권·보안 분야 요청을 전달, 공정거래 준법 에이전트는 요청 메일부터 배포까지 8일, 상태가 필요한 서버는 세션을 DynamoDB에 저장</li><li><b>사내 시스템 보안 연동</b> — AWS Lambda MCP → DMZ 중계 게이트웨이 → e-HR 인사·조직·휴가 REST API, 단일 Bearer 토큰을 OAuth 2.0/JWT로 전환해 호출자 사번 자동 주입</li><li><b>지표 정의·월간 보고</b> — 월 사용자·Light/Heavy User·에이전트 활용 비율 정의, 웍스AI 이용통계 + Playwright 관리자 콘솔 수집을 합친 월간 집계, 8월 활용 비율 48%가 테스트 물량을 포함한 착시임을 먼저 보고하고 31%로 정정</li><li><b>교육·사용자 인터뷰</b> — 뉴스레터로 에이전트 16건 소개, 교육 4회(2026.07·10) 직접 강의, 이후 10명 인터뷰(2026.11)로 남은 미사용 원인(토큰 한도·안내 메일) 확인</li>
+            <li><b>MCP 서버 12개(팀원과 공동 개발)</b> — Lambda·API Gateway·공용 MCP 처리 코드를 공통 패턴으로 묶어 법무·경영·증권·보안 분야 요청을 전달, 공정거래 준법 에이전트는 요청 메일부터 배포까지 8일, 상태가 필요한 서버는 세션을 DynamoDB에 저장</li><li><b>사내 시스템 보안 연동</b> — AWS Lambda MCP → DMZ 중계 게이트웨이 → e-HR 인사·조직·휴가 REST API, 단일 Bearer 토큰을 OAuth 2.0/JWT로 전환해 호출자 사번 자동 주입</li><li><b>지표 정의·월간 보고</b> — 월 사용자·Light/Heavy User·에이전트 활용 비율 정의, 웍스AI 이용통계 + Playwright 관리자 콘솔 수집을 합친 월간 집계, 8월 활용 비율 48%가 테스트 물량을 포함한 착시임을 먼저 보고하고 31%로 정정</li><li><b>교육·사용자 인터뷰</b> — 뉴스레터로 에이전트 16건 소개, 교육 4회(2026.07·10) 직접 강의, 이후 10명 인터뷰(2026.11)로 남은 미사용 원인(토큰 한도·안내 메일) 확인</li>
             <li class="result"><strong>성과</strong> — 누적 가입자 337 → 1,130명, 월 사용자 43 → 356명(2025.10 → 2026.10), 월 1회 이상 쓰인 에이전트·워크플로우 19 → 91개(2026.03 → 10), 에이전트 활용 비율 8% → 28%(2026.01 → 10)</li>
           </ul>
         </div>
