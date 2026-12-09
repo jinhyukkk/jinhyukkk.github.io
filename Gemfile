@@ -11,7 +11,6 @@ gem "webrick"
 
 group :jekyll_plugins do
   gem "jekyll-sitemap", "1.4.0"
-  gem "jekyll-seo-tag", "2.8.0"
 end
 
 # Windows 로컬 빌드용

@@ -3,18 +3,13 @@ description: 백엔드 개발자 박진혁의 포트폴리오
 url: https://jinhyukkk.github.io
 timezone: Asia/Seoul
 
-markdown: kramdown
-kramdown:
-  input: GFM   # GitHub Pages 기본값과 맞춤
-
 defaults:
-  # 링크 미리보기 썸네일 (jekyll-seo-tag가 og:image로 출력, 글마다 image로 덮어쓸 수 있음)
-  - scope: { path: "" }
-    values: { image: /images/og.png }
+  # /about/은 루트로 보내는 리다이렉트라 sitemap에서 뺀다(파일에 front matter를 달면 원본과 달라짐)
+  - scope: { path: "about" }
+    values: { sitemap: false }
 
 plugins:
   - jekyll-sitemap
-  - jekyll-seo-tag
 
 exclude:
   - docs
