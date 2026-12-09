@@ -96,7 +96,6 @@
   .cohead h3 { font-size: 28px; line-height: 1.3; font-weight: 500; color: var(--ink); letter-spacing: -0.5px; }
   .cohead .mono { color: var(--faint); }
   .cohead p { font-size: 14.5px; margin-top: 4px; }
-  .cohead .why { color: var(--faint); font-size: 13.5px; }
   .it .rl { color: var(--faint); }
   /* 상위 프로젝트에 딸린 하위 과제 */
   .it.sub { margin-left: 28px; padding-left: 24px; border-left: 1px solid var(--accent); }
@@ -213,11 +212,11 @@
   <main>
     <section id="intro">
       <h2 id="role">Backend engineer</h2>
-      <p class="sub" id="roleSub"><span lang="ko">성능, 결제 정합성, 인증 연동, 현업 AI 도입</span><span lang="en">performance, payment integrity, secure integration, AI adoption in the field</span></p>
-      <p class="bio" lang="ko">경력 6년의 백엔드 개발자로, 현업의 요청을 서비스로 만들어 실제로 쓰이게 하는 데까지 맡고 있습니다. Java/Spring·Oracle 인사 시스템을 운영하며 핵심 화면 응답을 18초에서 1초로 줄이고 CI/CD를 구축했습니다. 커머스에서는 카드와 포인트를 섞은 부분 환불 정산을 설계해 4개국에 동시 출시했습니다.</p>
-      <p class="bio" lang="ko">지금은 그룹 AI 서비스 PL입니다. 팀원과 함께 현업 요청을 MCP 서버 12개로 만들어 전달하고 교육과 사용자 인터뷰로 정착을 도와, 월 사용자를 43명에서 356명으로 늘렸습니다. AWS Lambda의 Python 서버가 DMZ 중계 게이트웨이를 거쳐 사내 인사 API를 호출하도록 연동하고, 단일 토큰 인증을 OAuth 2.0/JWT로 바꿔 모든 호출에 호출자 사번을 남깁니다.</p>
-      <p class="bio" lang="en">I am a backend engineer with 6 years of experience, and I stay with business requests until the service is actually in use. Running a Java/Spring and Oracle HR system, I cut key screen response from 18 s to 1 s and built its CI/CD. In e-commerce I designed partial refund settlement for card-and-points payments and launched it in 4 countries at once.</p>
-      <p class="bio" lang="en">Today I am PL of the group AI service. With my team I turned business requests into 12 MCP servers and drove adoption through training and user interviews, growing monthly users from 43 to 356. I connect Python servers on AWS Lambda to internal HR APIs through a DMZ relay gateway, and replaced a single shared token with OAuth 2.0/JWT so every call carries the caller's employee ID.</p>
+      <p class="sub" id="roleSub"><span lang="ko">성능, 결제 정합성, 배포 자동화, 현업 AI 도입</span><span lang="en">performance, payment integrity, deploy automation, AI adoption in the field</span></p>
+      <p class="bio" lang="ko">경력 6년의 백엔드 개발자로, 현업의 요청을 서비스로 만들어 실제로 쓰이게 하는 데까지 맡고 있습니다. Java/Spring·Oracle 인사 시스템을 운영하며 핵심 화면 응답을 최대 18초에서 평균 1초 이내로 줄이고 CI/CD를 구축했습니다. 커머스에서는 카드와 포인트를 섞은 부분 환불 정산을 설계해 4개국에 동시 출시했습니다.</p>
+      <p class="bio" lang="ko">지금은 그룹 AI 서비스 PL입니다. 팀원과 함께 현업 요청을 MCP 서버 12개로 만들어 전달하고 뉴스레터와 교육으로 정착을 도왔습니다. MCP 개발과 뉴스레터를 시작한 뒤 월 1회 이상 쓰인 에이전트·워크플로우는 19개에서 91개(2026.03 → 10)로 늘었고, 도입 첫해 월 사용자는 43명에서 356명(2025.10 → 2026.10)이 됐습니다. 이후 사용자 인터뷰로 남은 장애였던 토큰 한도 문제를 찾아 안내를 바꿨습니다.</p>
+      <p class="bio" lang="en">I am a backend engineer with 6 years of experience, and I stay with business requests until the service is actually in use. Running a Java/Spring and Oracle HR system, I cut key screen response from up to 18 s to under 1 s on average and built its CI/CD. In e-commerce I designed partial refund settlement for card-and-points payments and launched it in 4 countries at once.</p>
+      <p class="bio" lang="en">Today I am PL of the group AI service. With my team I turned business requests into 12 MCP servers and drove adoption through a newsletter and training. After we started building MCP servers and the newsletter, agents and workflows used at least once a month grew from 19 to 91 (Mar → Oct 2026), and over the first year monthly users went from 43 to 356 (Oct 2025 → Oct 2026). Later user interviews showed the token limit was the main remaining barrier, and I changed how we explain it.</p>
     </section>
 
     <section id="experience">
@@ -227,8 +226,6 @@
           <div><h3><span lang="ko">유진아이티서비스</span><span lang="en">Eugene IT Service</span></h3><span class="mono">2023.06 — <span lang="ko">재직 중</span><span lang="en">present</span></span></div>
           <p lang="ko">그룹 IT 인프라와 서비스 전문 기업, 정보전략팀 대리</p>
           <p lang="en">The group's IT infrastructure and services company. Assistant manager, Information Strategy Team</p>
-          <p class="why" lang="ko">옮긴 이유: 단일 서비스의 트래픽을 다루던 데서 나아가, 보안과 인증과 권한 같은 엔터프라이즈 요건을 다루고 싶었습니다.</p>
-          <p class="why" lang="en">Why I moved: beyond handling traffic for a single service, I wanted to work on enterprise requirements such as security, auth and permissions.</p>
         </div>
 
         <article class="it rv">
@@ -238,24 +235,22 @@
           <p lang="ko">SaaS AI 서비스를 그룹에 도입하고, 현업 팀의 요청을 에이전트로 만들어 전달하고, 실제로 사용하게 만드는 일까지 맡았습니다.</p>
           <p lang="en">I brought a SaaS AI service to the group, turned requests from business teams into agents, and stayed until people actually used them.</p>
           <ul lang="ko">
-            <li>AWS Lambda MCP 서버가 <b>DMZ 중계 게이트웨이</b>를 거쳐 e-HR REST API를 호출하고, <b>OAuth 2.0/JWT</b>로 호출자 사번을 모든 도구 호출에 주입</li>
-            <li>법무, 경영, 증권, 보안 분야의 요청을 팀원과 함께 <b>MCP 서버 12개</b>로 개발. 공정거래 준법 에이전트는 <b>요청 메일부터 배포까지 8일</b></li>
+            <li>법무, 경영, 증권, 언론 모니터링, 계약서 검토 분야의 요청을 팀원과 함께 <b>MCP 서버 12개</b>로 개발(본인 구현 9개). 공정거래 준법 에이전트는 <b>요청 메일부터 배포까지 약 8일</b></li>
             <li>요청을 그대로 만들지 않고 조정해 전달. 신문 오피니언 클리핑은 LLM 대신 서버가 현업 양식 문서를 만들게 바꿔 <b>매일 40분 → 10분 이내</b></li>
             <li>누적 가입자 <b>337 → 1,130명</b>, 월 사용자 <b>43 → 356명</b>, 사용 계열사 <b>5 → 17곳</b>(2025.10 → 2026.10)</li>
-            <li>월 1회 이상 사용된 에이전트·워크플로우 <b>19 → 91개</b>(2026.03 → 10), 에이전트 활용 비율 8% → 28%(2026.01 → 10). 교육 4회와 사용자 인터뷰 10명으로 정착 지원</li>
+            <li>월 1회 이상 사용된 에이전트·워크플로우 <b>19 → 91개</b>(2026.03 → 10), 에이전트 활용 비율 8% → 28%(2026.01 → 10). 2026년 교육 4회로 정착을 돕고, 11월 사용자 10명 인터뷰로 남은 장애(토큰 한도)를 확인</li>
           </ul>
           <ul lang="en">
-            <li>A Lambda MCP server calls e-HR REST APIs through a <b>DMZ relay gateway</b>, with <b>OAuth 2.0/JWT</b> putting the caller's employee ID on every tool call</li>
-            <li>Built <b>12 MCP servers</b> with my team for requests in legal, management, securities and security. The fair-trade compliance agent shipped <b>8 days after the request email</b></li>
+            <li>Built <b>12 MCP servers</b> with my team (9 built by me) for requests in legal, management, securities, media monitoring and contract review. The fair-trade compliance agent shipped <b>about 8 days after the request email</b></li>
             <li>Adjusted requests instead of building them as asked. Newspaper opinion clipping now has the server build the document in the team's format instead of the LLM, cutting <b>40 minutes a day to under 10</b></li>
             <li>Sign-ups <b>337 → 1,130</b>, monthly users <b>43 → 356</b>, affiliates using it <b>5 → 17</b> (Oct 2025 → Oct 2026)</li>
-            <li>Agents and workflows used at least once a month <b>19 → 91</b> (Mar → Oct 2026), usage through agents 8% → 28% (Jan → Oct 2026). Supported adoption with 4 training sessions and 10 user interviews</li>
+            <li>Agents and workflows used at least once a month <b>19 → 91</b> (Mar → Oct 2026), usage through agents 8% → 28% (Jan → Oct 2026). Supported adoption with 4 training sessions in 2026, then interviewed 10 users in November to find the remaining barrier (the token limit)</li>
           </ul>
-          <div class="tags mono"><span>Python</span><span>MCP</span><span>AWS Lambda</span><span>API Gateway</span><span>OAuth 2.0</span></div>
+          <div class="tags mono"><span>Python</span><span>MCP</span><span>AWS Lambda</span><span>API Gateway</span></div>
         </article>
 
         <article class="it rv sub">
-          <div class="sublab mono"><span lang="ko">그룹 AI 프로젝트의 하위 과제, 가장 큰 프로젝트</span><span lang="en">Part of the group AI project, its largest piece</span></div>
+          <div class="sublab mono"><span lang="ko">그룹 AI 프로젝트에서 가장 큰 하위 과제</span><span lang="en">The largest piece of the group AI project</span></div>
           <div class="when mono">2026.04 — <span lang="ko">진행 중</span><span lang="en">present</span> <span class="rl">/ <span lang="ko">엔진 설계와 구현, 단독</span><span lang="en">engine design and build, solo</span></span></div>
           <h3><a class="more" href="/projects/investment-review-agent.html"><span lang="ko">투자심의 사전검토 AI 에이전트</span><span lang="en">Pre-review AI agent for investment committees</span></a></h3>
           <svg class="ic go" aria-hidden="true"><use href="#i-up" /></svg>
@@ -263,16 +258,16 @@
           <p lang="en">It began as a request to replace the executive investment review with AI. The same documents scored 49 and 43, so I moved control into the engine's structure and made every score traceable to its evidence.</p>
           <ul lang="ko">
             <li>현업 팀과 리뷰 6회. "AI로 대체"를 <b>AI 사전 심의와 경영진 결재의 두 단계</b>로 합의</li>
-            <li>몇 주에서 몇 달 걸리던 심의 준비 앞단에 <b>한 건당 10~40분</b>의 사전검토 리포트를 제공. 사람 검토에서 놓치기 쉬운 쟁점을 걸러 내는 스크리닝에 특화. 2026년 9월 현업에 오픈</li>
-            <li><b>서버는 LLM을 부르지 않는</b> MCP 엔진. 다섯 관점은 ID가 붙은 근거 원장만 인용</li>
-            <li>청구 입력의 84%가 첨부 원문 재전송임을 찾아 판독·심의 대화를 분리해 <b>안건당 비용 62% 절감</b>. 엔진을 다섯 번 다시 설계해 코드 6,300줄 → 1,615줄</li>
+            <li>심의 준비 앞단에서 안건 자료를 받아 <b>한 건당 10~40분</b>에 사전검토 리포트를 생성. 사람 검토에서 놓치기 쉬운 쟁점을 걸러 내는 스크리닝에 특화. 2026년 9월 말 현업에 오픈</li>
+            <li><b>서버는 LLM을 부르지 않는</b> MCP 엔진. 다섯 관점은 ID가 붙은 근거 원장만 인용해, 같은 안건 5회 실행 총점이 <b>47~49점</b> 안에 들어옴</li>
+            <li>웍스AI에 과금되는 입력 토큰의 84%가 첨부 원문 재전송임을 찾아 판독·심의 대화를 분리해 <b>안건당 비용 62% 절감</b>. 엔진을 다섯 번 다시 설계했고, simple 전환(2026.09)에서 코드 6,300줄 → 1,615줄</li>
             <li><b>AX REAL 2026</b>에서 약 300명 앞에 발표</li>
           </ul>
           <ul lang="en">
             <li>6 reviews with the requesting team. "Replace it with AI" became <b>AI pre-review plus management approval</b></li>
-            <li>Review preparation used to take weeks to months. The agent now gives a pre-review report in <b>10 to 40 minutes per proposal</b>, specialized in screening for issues human review tends to miss. Open to the team since September 2026</li>
-            <li>An MCP engine where <b>the server never calls an LLM</b>. The five viewpoints cite only an evidence ledger with IDs</li>
-            <li>Found that 84% of billed input was attachments being resent and split the reading and review chats, cutting <b>cost per proposal by 62%</b>. Redesigned the engine five times, cutting code from 6,300 lines to 1,615</li>
+            <li>At the front of review preparation, the agent turns a proposal's documents into a pre-review report in <b>10 to 40 minutes</b>, specialized in screening for issues human review tends to miss. Open to the team since the end of September 2026</li>
+            <li>An MCP engine where <b>the server never calls an LLM</b>. The five viewpoints cite only an evidence ledger with IDs, keeping 5 runs of the same deal within <b>47 to 49 points</b></li>
+            <li>Found that 84% of the input tokens billed by Works AI were attachments being resent and split the reading and review chats, cutting <b>cost per proposal by 62%</b>. Redesigned the engine five times; the switch to the simple engine (Sep 2026) cut code from 6,300 lines to 1,615</li>
             <li>Presented at <b>AX REAL 2026</b> to about 300 people</li>
           </ul>
           <div class="tags mono"><span>Python</span><span>MCP</span><span>AWS Lambda</span><span>DynamoDB</span><span>FastAPI</span></div>
@@ -285,19 +280,19 @@
           <p lang="ko">2018년부터 쌓인 Spring·Oracle 레거시 인사 시스템을 단독 운영하며 빌드·배포 체계와 성능, 개인정보 처리를 현대화했습니다.</p>
           <p lang="en">I run a Spring and Oracle HR system, built up since 2018, on my own, and modernized its build and deploy, performance and personal data handling.</p>
           <ul lang="ko">
-            <li><b>CI/CD 구축</b>: SVN을 GitLab으로 옮기고 Gradle 빌드를 도입, 운영서버와 저장소의 차이 940여 건을 정합화한 뒤 Jenkins로 개발서버 자동 배포와 <b>승인형 운영 자동 배포</b> 구성(2026년 11월 첫 운영 배포, 이전 빌드 재배포로 롤백), 기본값 섞인 WAR·업로드 폴더 덮어쓰기를 막는 빌드 가드 추가</li>
-            <li>인사기본 화면을 구간별로 측정해(개선 전 최대값, 2026.04 1차 개선 배포 전후) 행마다 8번 불리던 코드 조회 함수를 조인으로 바꾸고, 뷰 정의·마스킹 설정을 캐시하고, 접속 로그 DB 쓰기를 전용 스레드로 분리해 <b>핵심 화면 응답 18초 → 1초 이내</b></li>
+            <li><b>CI/CD 구축</b>: SVN을 GitLab으로 옮기고 Gradle 빌드를 도입, 운영서버와 저장소의 차이 940여 건을 정합화한 뒤 Jenkins로 개발서버 자동 배포와 <b>승인형 운영 자동 배포</b> 구성(2026년 11월 첫 운영 배포, 이전 빌드 재배포로 롤백), 환경별 설정이 없으면 실패하는 빌드 가드와 업로드 폴더 보호 추가, 첫 운영 배포 뒤 개발용 라이선스가 나간 장애를 계기로 환경별 파일을 모두 운영 오버레이로 관리</li>
+            <li>인사기본 화면을 구간별로 측정해(2026.04 1차 개선 배포 전후) 행마다 8번 불리던 코드 조회 함수를 조인으로 바꾸고, 뷰 정의·마스킹 설정을 캐시하고, 접속 로그 DB 쓰기를 전용 스레드로 분리해 <b>핵심 화면 응답 최대 18초 → 평균 1초 이내</b></li>
             <li>한 건씩 차례로 처리하던 일괄 결재를 <b>최대 5건 동시 처리</b>로 전환</li>
             <li>연말정산을 비롯한 법정 패치 20회 이상 적용, 개인정보 마스킹과 해제 로그 공통화</li>
-            <li>배포가 실패했는데 "롤백 완료"로 표시된 원인(OOM으로 멈춘 옛 JVM의 200 응답)을 찾아 <b>중지 판정을 프로세스 종료 확인으로 변경</b></li>
+            <li>첫 개발서버 배포가 실패했는데 "롤백 완료"로 표시된 원인(OOM으로 중지 명령에 응답하지 않던 옛 JVM이 돌려준 200 응답)을 찾아 <b>중지 판정을 프로세스 종료 확인으로 변경</b></li>
             <li>운영 JVM <b>OutOfMemoryError 장애</b>의 원인을 전 사원·전 기간을 메모리에 올리던 조회로 특정하고, 사번 일치·월 6자리 조건으로 막아 재발 방지</li>
           </ul>
           <ul lang="en">
-            <li><b>Built CI/CD</b>: moved SVN to GitLab, introduced a Gradle build, reconciled 940+ files that had drifted between production and the repository, then set up Jenkins for automatic development-server deploys and <b>approval-gated production deploys</b> (first production run in November 2026, rollback by redeploying an earlier build), with build guards against default-config WARs and overwritten upload folders</li>
-            <li>Replaced a code lookup function called 8 times per row with joins, cached view definitions and masking settings, and moved access-log writes to dedicated threads, cutting <b>key screen response from 18 s to under 1 s</b></li>
+            <li><b>Built CI/CD</b>: moved SVN to GitLab, introduced a Gradle build, reconciled 940+ files that had drifted between production and the repository, then set up Jenkins for automatic development-server deploys and <b>approval-gated production deploys</b> (first production run in November 2026, rollback by redeploying an earlier build), with a build guard that fails without per-environment config and protection for upload folders; after a development license shipped in the first production deploy, every environment-specific file moved into a production overlay</li>
+            <li>Timed the employee profile screen step by step (measured around the April 2026 first release), replaced a code lookup function called 8 times per row with joins, cached view definitions and masking settings, and moved access-log writes to dedicated threads, cutting <b>key screen response from up to 18 s to under 1 s on average</b></li>
             <li>Bulk approvals handled one at a time now run <b>up to 5 at once</b></li>
             <li>Applied 20+ statutory patches including year-end tax settlement, unified personal data masking and unmask logging</li>
-            <li>Found why a failed deploy reported "rollback complete" (an out-of-memory old JVM still answering 200) and <b>changed the stop check to confirm the process has exited</b></li>
+            <li>Found why the first failed development deploy reported "rollback complete" (an out-of-memory old JVM still answering 200) and <b>changed the stop check to confirm the process has exited</b></li>
             <li>Traced a production JVM <b>OutOfMemoryError outage</b> to a lookup that loaded every employee and period into memory, and prevented a repeat by requiring an exact ID and a 6-digit month</li>
           </ul>
           <div class="tags mono"><span>Java</span><span>Spring 4.3</span><span>Anyframe</span><span>Oracle</span><span>Gradle</span><span>Jenkins</span><span>JEUS</span></div>
@@ -307,10 +302,8 @@
           <div><h3><span lang="ko">포비즈코리아</span><span lang="en">Forbiz Korea</span></h3><span class="mono">2020.12 — 2023.06</span></div>
           <p lang="ko">기업형 이커머스 솔루션 회사, 커머스개발팀 사원에서 대리</p>
           <p lang="en">An enterprise e-commerce solutions company. Commerce Development Team, from staff to assistant manager</p>
-          <p class="why" lang="ko">입사한 이유: 주문과 결제를 직접 다루며 트랜잭션과 성능 설계를 익히고 싶었습니다.</p>
-          <p class="why" lang="en">Why I joined: I wanted to learn transaction and performance design by handling orders and payments directly.</p>
-          <p lang="ko">백엔드 개발자로 쇼핑몰 5곳의 구축과 운영을 맡아 주문, 결제, 검색, 데이터 이관을 개발했습니다.</p>
-          <p lang="en">As a backend developer I built and ran 5 online stores, working on orders, payments, search and data migration.</p>
+          <p lang="ko">백엔드 개발자로 쇼핑몰과 플랫폼 5곳의 구축과 운영을 맡아 주문, 결제, 검색, 데이터 이관을 개발했습니다.</p>
+          <p lang="en">As a backend developer I built and ran 5 stores and platforms, working on orders, payments, search and data migration.</p>
         </div>
 
         <article class="it rv">
@@ -392,7 +385,7 @@
             <li><b>Integrated the Naver Pay order API</b>, improved admin search, added social login</li>
             <li>Opened on the 10-month plan, handling <b>about 2,000 orders a month</b></li>
           </ul>
-          <div class="tags mono"><span>PHP</span><span>CodeIgniter</span><span>MySQL</span><span>Naver Pay API</span></div>
+          <div class="tags mono"><span>PHP</span><span>CodeIgniter</span><span>MySQL</span><span>Naver Pay API</span><span>Jenkins</span><span>Linux</span></div>
         </article>
 
         <article class="it rv">
@@ -426,8 +419,8 @@
         <article class="it rv">
           <div class="when mono">2026.10</div>
           <h3><span lang="ko">MCP를 오케스트레이터로 활용한 투자심의 에이전트</span><span lang="en">An investment review agent with MCP as the orchestrator</span></h3>
-          <p lang="ko">AX REAL 2026 컨퍼런스 발표. 청중 약 300명 앞에서 엔진과 LLM의 역할 분리, 근거 반려 설계를 시연과 함께 공유했습니다.</p>
-          <p lang="en">Talk at the AX REAL 2026 conference. I showed about 300 people how the engine and the LLM split the work and how answers without evidence get rejected, with a live demo.</p>
+          <p lang="ko">AX REAL 2026 컨퍼런스 발표. 청중 약 300명 앞에서 엔진과 LLM의 역할 분리, ID가 붙은 근거 원장 설계를 시연과 함께 공유했습니다.</p>
+          <p lang="en">Talk at the AX REAL 2026 conference. I showed about 300 people how the engine and the LLM split the work and how every finding cites an evidence ledger with IDs, with a live demo.</p>
           <div class="ph"><img src="/images/talk-1.jpg" alt="AX REAL 2026 conference hall" loading="lazy" /><img src="/images/talk-2.jpg" alt="Presenting at AX REAL 2026" loading="lazy" /></div>
           <div class="tags mono"><span>#talk</span><span>#mcp</span><span>#agent</span></div>
         </article>
@@ -468,7 +461,7 @@
         <div class="rw"><dt class="mono">Languages</dt><dd><span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="" loading="lazy" />Python</span><span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="" loading="lazy" />Java</span><span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/php/php-original.svg" alt="" loading="lazy" />PHP</span><span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" loading="lazy" />JavaScript</span></dd></div>
         <div class="rw"><dt class="mono">Frameworks</dt><dd><span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/spring/spring-original.svg" alt="" loading="lazy" />Spring 4.3</span><span>Anyframe</span><span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="" loading="lazy" />JSP</span><span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/fastapi/fastapi-original.svg" alt="" loading="lazy" />FastAPI</span><span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/codeigniter/codeigniter-plain.svg" alt="" loading="lazy" />CodeIgniter</span></dd></div>
         <div class="rw"><dt class="mono">Data</dt><dd><span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/oracle/oracle-original.svg" alt="" loading="lazy" />Oracle</span><span><img src="https://cdn.simpleicons.org/mysql/5a9bd4" alt="" loading="lazy" />MySQL</span><span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/elasticsearch/elasticsearch-original.svg" alt="" loading="lazy" />Elasticsearch</span></dd></div>
-        <div class="rw"><dt class="mono">Infra &amp; CI/CD</dt><dd><span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg" alt="" loading="lazy" />AWS</span><span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/jenkins/jenkins-original.svg" alt="" loading="lazy" />Jenkins</span><span>Gradle</span><span>GitLab</span><span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/linux/linux-original.svg" alt="" loading="lazy" />Linux</span><span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="" loading="lazy" />Git</span><span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/oauth/oauth-original.svg" alt="" loading="lazy" />OAuth 2.0 · JWT</span></dd></div>
+        <div class="rw"><dt class="mono">Infra &amp; CI/CD</dt><dd><span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg" alt="" loading="lazy" />AWS</span><span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/jenkins/jenkins-original.svg" alt="" loading="lazy" />Jenkins</span><span>Gradle</span><span>GitLab</span><span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/linux/linux-original.svg" alt="" loading="lazy" />Linux</span><span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="" loading="lazy" />Git</span></dd></div>
         <div class="rw"><dt class="mono">AI</dt><dd><span><img src="https://cdn.simpleicons.org/modelcontextprotocol/e9e6df" alt="" loading="lazy" />MCP</span><span><img src="https://cdn.simpleicons.org/langgraph/e9e6df" alt="" loading="lazy" />LangGraph</span><span><img src="https://cdn.simpleicons.org/langchain/e9e6df" alt="" loading="lazy" />LangChain</span><span>RAG</span><span>LLM evaluation</span></dd></div>
       </dl>
     </section>
