@@ -14,7 +14,7 @@
       "port": 8000
     },
     {
-      "name": "blog",
+      "name": "site",
       "runtimeExecutable": "python",
       "runtimeArgs": [
         "-m",

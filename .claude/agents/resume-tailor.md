@@ -14,7 +14,7 @@ tools: Read, Write, Grep, Glob
 - 채용 공고 텍스트나 회사명 (선택)
 
 ## 읽는 곳
-`resume.html`(가장 완성도 높은 원본) → `projects/*.html` → `_log/` → `about/index.html`. `files/`는 비공개 원본이므로 필요할 때만 읽고, 회사 내부 정보·개인정보는 옮기지 않는다.
+`resume.html`(가장 완성도 높은 원본) → `projects/*.html` → `index.html`. `files/`는 비공개 원본이므로 필요할 때만 읽고, 회사 내부 정보·개인정보는 옮기지 않는다.
 
 ## 선별 기준
 - **backend**: 설계 판단과 트레이드오프, 성능·트랜잭션·인증/보안, 장애 대응, 수치로 된 성능 개선.

@@ -7,5 +7,6 @@
 
 ## 사실 기준
 - 연차 표기는 **경력 6년**으로 통일한다.
-- 이력의 원본은 `_log/`이며, `resume.html`·`about/index.html`·`projects/*.html`과 어긋나면 history-curator 기준으로 맞춘다.
+- 사이트 구조: 루트 `index.html`이 포트폴리오, `projects/*.html`이 프로젝트 상세, `resume.pdf`는 다운로드 링크(`resume.html`이 출력 원본). 블로그·타임라인은 없다(`/about/`은 루트로 리다이렉트).
+- 이력의 원본은 `resume.html`이며, `index.html`·`projects/*.html`과 어긋나면 history-curator 기준으로 맞춘다.
 - `files/`(비공개 원본)와 `.resumes/`(직무별 추출본)는 커밋하지 않는다.

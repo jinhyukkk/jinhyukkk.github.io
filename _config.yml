@@ -1,30 +1,18 @@
 title: 박진혁
-description: 백엔드 개발자 박진혁의 기술 글과 주요 이력
+description: 백엔드 개발자 박진혁의 포트폴리오
 url: https://jinhyukkk.github.io
-timezone: Asia/Seoul   # 없으면 오늘 날짜 글이 UTC 기준 미래 글로 빠질 수 있음
+timezone: Asia/Seoul
 
 markdown: kramdown
 kramdown:
   input: GFM   # GitHub Pages 기본값과 맞춤
 
-permalink: /blog/:title/
-collections:
-  log:
-    output: false   # 주요 이력은 /timeline/ 한 페이지에서 본문까지 보여 주므로 상세 페이지를 만들지 않는다
-
-# 상세 페이지 상단 ← 링크 대상
 defaults:
-  # 전역 permalink가 /로 끝나면 일반 페이지도 폴더형 URL이 되므로 원래 파일명을 유지
-  - scope: { path: "", type: pages }
-    values: { permalink: /:path/:basename:output_ext }
-  - scope: { path: "", type: posts }
-    values: { layout: post }
   # 링크 미리보기 썸네일 (jekyll-seo-tag가 og:image로 출력, 글마다 image로 덮어쓸 수 있음)
   - scope: { path: "" }
     values: { image: /images/og.png }
 
 plugins:
-  - jekyll-feed
   - jekyll-sitemap
   - jekyll-seo-tag
 

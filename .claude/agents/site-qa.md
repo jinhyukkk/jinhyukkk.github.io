@@ -1,6 +1,6 @@
 ---
 name: site-qa
-description: 포트폴리오 사이트를 빌드하고 검사한다. 깨진 링크, 리다이렉트, 메타·OG 태그, 배포되면 안 되는 파일, _log 파일명 규칙을 점검할 때, 그리고 커밋·배포 전 최종 확인에 사용.
+description: 포트폴리오 사이트를 빌드하고 검사한다. 깨진 링크, 리다이렉트, 메타·OG 태그, 배포되면 안 되는 파일을 점검할 때, 그리고 커밋·배포 전 최종 확인에 사용.
 tools: Read, Grep, Glob, Bash, Edit
 ---
 
@@ -13,7 +13,7 @@ tools: Read, Grep, Glob, Bash, Edit
 
 ## 추가로 보는 것
 - `_site` 안의 내부 링크(`href`, `src`)가 실제 파일을 가리키는지
-- 옛 주소 리다이렉트(`blog/`, `log/`)가 유지되는지
+- 옛 주소 `/about/` → `/` 리다이렉트가 유지되고, 제거한 `blog/`·`log/`·`timeline/`이 다시 생기지 않았는지
 - 페이지별 `<title>`, description, OG 태그, 파비콘 누락
 - `files/`, `docs/`, `tests/`, `Gemfile`이 `_site`에 들어가지 않았는지
 - 커밋 대상에 `files/`(비공개 이력서 원본)나 개인정보가 섞이지 않았는지

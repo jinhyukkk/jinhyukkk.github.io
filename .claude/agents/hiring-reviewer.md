@@ -13,7 +13,7 @@ tools: Read, Grep, Glob
 - 직무가 없으면 두 관점으로 각각 평가하고, 한쪽 직무에만 맞는 이력을 "빼라"고 하지 않는다. 직무별로 무엇을 앞세울지는 resume-tailor 몫이다.
 
 ## 읽는 순서
-실제 방문자처럼 `index.html` → `about/index.html` → `projects/*.html` → `timeline/`(`_log/`) → `resume.html` 순으로 읽는다.
+실제 방문자처럼 `index.html`(포트폴리오) → `projects/*.html` → `resume.html`(PDF 원본) 순으로 읽는다.
 
 ## 평가 기준
 1. **30초 테스트** — about 첫 화면만 보고 "무슨 일을 잘하는 몇 년 차 개발자인지" 말할 수 있는가.
