@@ -45,6 +45,13 @@ def check_projects():
         assert h1 in html, f"{name} 본문이 바뀜"
 
 
+def check_no_placeholders():
+    # 사용자가 채울 [[확인: ...]] 자리가 남은 채 배포되지 않게 막는다
+    for f in [ROOT / "index.html", ROOT / "resume.html", *(ROOT / "projects").glob("*.html")]:
+        left = f.read_text(encoding="utf-8").count("[[확인")
+        assert not left, f"{f.relative_to(ROOT)}에 [[확인]] 표시 {left}개 남음"
+
+
 def check_entry_points():
     home = (ROOT / "index.html").read_text(encoding="utf-8")
     assert 'href="/resume.pdf" download=' in home, "이력서 PDF 다운로드 링크 없음"
@@ -57,7 +64,7 @@ def check_entry_points():
 def main():
     assert SITE.exists(), "먼저 bundle exec jekyll build 실행"
     for check in (check_existing_untouched, check_removed, check_not_deployed,
-                  check_projects, check_entry_points):
+                  check_projects, check_entry_points, check_no_placeholders):
         check()
     print("OK")
 
